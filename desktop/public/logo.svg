@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>FluidicStudio</title>
+  <rect width="64" height="64" rx="15" fill="#475d80"/>
+  <!-- A stream necking and pinching off droplets: droplet generation in a microfluidic channel. -->
+  <path fill="#fff" d="M11 26h6c4 0 4 3.600 7 3.600c1.500-5 5.500-8.100 10-8.100a10.500 10.500 0 1 1 0 21c-4.500 0-8.500-3.100-10-8.100c-3 0-3 3.600-7 3.600h-6a6 6 0 0 1 0-12z"/>
+  <circle cx="53" cy="32" r="5" fill="#fff"/>
+  <path fill="none" stroke="#475d80" stroke-width="2.400" stroke-linecap="round" d="M32.500 26.800a5.600 5.600 0 0 1 6.200 1"/>
+</svg>

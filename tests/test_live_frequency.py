@@ -117,18 +117,3 @@ def test_frequency_state_can_be_seeded_from_safe_session_ram_without_serial_writ
     service.seed_driver_frequencies({0: 125, 1: 175, 2: 120})
     assert service.frequency_state.snapshot() == {0: 125, 1: 175, 2: 120}
     assert connection.sequences == []
-
-
-def test_no_frequency_idle_lock_text_remains_in_pump_or_wave_pages():
-    root = Path(__file__).parents[1]
-    pumps = (root / "ui" / "pages" / "Pumps.py").read_text(encoding="utf-8")
-    wave = (root / "ui" / "pages" / "Waveform.py").read_text(encoding="utf-8")
-    assert "Stop all pumps on this driver before changing frequency" not in pumps
-    assert "Frequency locked while this driver group is active" not in wave
-
-
-def test_global_topbar_contains_configured_ch5_driver_flag_without_qss_change():
-    root = Path(__file__).parents[1]
-    app_source = (root / "app.py").read_text(encoding="utf-8")
-    assert 'QLabel(f"CH5 · {ch5_driver_capabilities.display_name}")' in app_source
-    assert "DRIVER_CONFIG_PATH" in app_source

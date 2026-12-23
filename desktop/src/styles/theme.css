@@ -1,0 +1,268 @@
+/*
+ * FluidicStudio theme.
+ *
+ * Look: the Orchard manner (flat tinted blocks, docs-style sidebar, concentric radii, three weights,
+ * three text tones) kept quiet. Orchard is AGPL; none of its code is used, src/ui is written for this
+ * app. One muted slate accent. Red is only for stop and danger. State is carried by words and weight,
+ * not by coloured tags. Light only.
+ *
+ * Typeface: Allo Variable (Josh Puckett, SIL OFL 1.1). Licence: src/assets/fonts/Allo/OFL.txt.
+ */
+
+@import "tailwindcss" source(none);
+@source "../";
+
+@font-face {
+  font-family: "Allo";
+  src: url("../assets/fonts/Allo/Allo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Allo", ui-monospace, Consolas, monospace;
+
+  /* Radii, concentric: block 16, control 10, inner tile 8 */
+  --radius-tile: 8px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 18px;
+
+  /* Type scale for a 1400x800 bench window */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-section: 15px;
+  --text-section--line-height: 22px;
+  --text-title: 24px;
+  --text-title--line-height: 30px;
+  --text-reading: 20px;
+  --text-reading--line-height: 26px;
+  --text-reading-lg: 28px;
+  --text-reading-lg--line-height: 34px;
+
+  --font-weight-medium: 550;
+  --font-weight-semibold: 650;
+
+  /* Names the vendored Bklit chart sources use as Tailwind utilities. */
+  --color-chart-label: var(--chart-label);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-muted-foreground: var(--text-muted);
+  --color-popover-foreground: var(--text-default);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces: white page, tinted sidebar, flat tinted blocks, white wells on them */
+  --bg-app: #ffffff;
+  --bg-side: #f7f7f6;
+  --bg-block: #f6f6f4;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-sunken: #ededea;
+  --bg-hover: #ecece9;
+  --bg-active: #e2e2de;
+  --bg-accent-soft: #e8ecf3; /* current page, channel that is on, selected row */
+
+  /* Text: three tones, all AA on every surface above */
+  --text-default: #17181b;
+  --text-muted: #4f5257;
+  --text-faint: #66686e;
+
+  --border-default: #e6e6e2;
+  --border-strong: #d2d2cd;
+
+  /* The one accent: muted slate */
+  --accent: #475d80;
+  --accent-hover: #3b4f6e;
+  --accent-strong: #33466a;
+  --on-accent: #ffffff;
+  --focus-ring: rgb(71 93 128 / 0.3);
+
+  /* Red: stop, danger and faults only */
+  --danger: #b3261e;
+  --danger-hover: #9b1f18;
+  --danger-soft: #fbefed;
+  --danger-border: #e9c9c5;
+
+  /* Old status names, kept for callers. Only fault carries a colour. */
+  --status-ok: var(--text-default);
+  --status-ok-bg: transparent;
+  --status-warn: var(--text-default);
+  --status-warn-bg: transparent;
+  --status-fault: var(--danger);
+  --status-fault-bg: var(--danger-soft);
+
+  /* Flat: a hairline ring for controls, a soft shadow only for floating layers */
+  --shadow-raised: 0 0 0 1px var(--border-default);
+  --shadow-control: inset 0 0 0 1px var(--border-strong);
+  --shadow-floating: 0 0 0 1px rgb(20 20 24 / 0.07), 0 4px 12px rgb(20 20 24 / 0.06), 0 16px 32px rgb(20 20 24 / 0.08);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring-press: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Weights: three */
+  --weight-regular: 450;
+  --weight-medium: 550;
+  --weight-semibold: 650;
+
+  /* Allo roundness per role */
+  --rond-body: 40;
+  --rond-heading: 60;
+  --rond-control: 70;
+  --rond-data: 20;
+
+  /*
+   * Chart series, muted and separable (blue / ochre first, the pair seen most). Never colour alone:
+   * every series is also named in the legend and the tooltip.
+   */
+  --chart-1: #3f5f94;
+  --chart-2: #b06f2c;
+  --chart-3: #3f7d74;
+  --chart-4: #83598a;
+  --chart-5: #6c7079;
+  --chart-6: #6d7a34;
+
+  --chart-background: var(--bg-block);
+  --chart-foreground: var(--text-default);
+  --chart-foreground-muted: var(--text-muted);
+  --chart-label: var(--text-faint);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: #9a9b9f;
+  --chart-grid: #e2e2de;
+  --chart-indicator-color: var(--text-default);
+  --chart-indicator-secondary-color: var(--border-strong);
+  --chart-tooltip-background: #ffffff;
+  --chart-tooltip-foreground: var(--text-default);
+  --chart-tooltip-muted: var(--text-muted);
+  --chart-marker-background: #ffffff;
+  --chart-marker-border: var(--border-strong);
+  --chart-marker-foreground: var(--text-default);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-default);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--weight-regular);
+  font-variation-settings: "ROND" var(--rond-body);
+  letter-spacing: -0.004em;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+
+@layer base {
+  /* Tailwind 4 defaults borders to currentColor; vendored chart parts expect a hairline. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border-default);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-variation-settings: "ROND" var(--rond-heading);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #cfd9ea;
+    color: var(--text-default);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "ROND" var(--rond-data);
+}
+
+.corner {
+  corner-shape: superellipse(1.35);
+}
+
+/* Range input: 4 px rail filled to --fill, 16 px thumb, 32 px hit area. */
+.ui-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ui-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--bg-active) var(--fill));
+}
+.ui-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  transition: transform 120ms var(--ease-out);
+}
+.ui-range:enabled:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ui-range:disabled,
+fieldset:disabled .ui-range {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ui-range:focus-visible {
+  outline: none;
+}
+.ui-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A slider with no value has no handle: the device has not reported one. */
+.ui-range[data-empty]::-webkit-slider-thumb {
+  opacity: 0;
+}

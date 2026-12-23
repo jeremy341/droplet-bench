@@ -28,3 +28,9 @@ user_data/iris_full_range_test/*
 # Experiment artifacts that historically landed in the repo root; keep them out.
 captures/
 diagnostics/
+
+# Tauri/React desktop app build output
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

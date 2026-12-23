@@ -4,7 +4,7 @@ This guide explains how to install, connect, operate, and safely shut down Fluid
 
 ## 1. What FluidicStudio is
 
-FluidicStudio is a Windows/PyQt6 application for a microfluidic setup containing:
+FluidicStudio is a Windows application (React + Tauri window, Python backend) for a microfluidic setup containing:
 
 - Bartels mp-Multiboard2 pump control;
 - live sensor acquisition and CSV logging;
@@ -25,7 +25,10 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python app.py
+python -m adapter.server        # terminal 1: local adapter on 127.0.0.1:8765
+cd desktop
+npm install
+npm run tauri dev               # terminal 2 (from desktop/): the app window
 ```
 
 For development/testing:

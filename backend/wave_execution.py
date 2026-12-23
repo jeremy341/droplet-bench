@@ -278,7 +278,7 @@ class WaveExecutionService:
         for execution in executions:
             execution.runner.join(timeout)
         # If a runner finished with an unconfirmed OFF, make one final
-        # acknowledged per-channel retry before app.py falls back to POFF.
+        # acknowledged per-channel retry before the caller falls back to POFF.
         for execution in executions:
             current = self.pump_control.ownership.get(execution.owner.channel)
             if current is not None and current.token == execution.owner.token:

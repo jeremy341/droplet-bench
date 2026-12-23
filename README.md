@@ -4,14 +4,21 @@ FluidicStudio puts pump control, sensor traces and microscope video in one Windo
 
 ## Run from source
 
-Use Windows 10 or 11 and Python 3.11–3.13. From the repository root:
+Use Windows 10 or 11, Python 3.11 or newer, Node.js, and Rust (for Tauri). From the repository root:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python app.py
+python -m adapter.server        # terminal 1: local adapter on 127.0.0.1:8765
+cd desktop
+npm install
+npm run tauri dev               # terminal 2 (from desktop/): the app window
 ```
+
+The app is a React + Tauri window that talks to the Python backend through the local adapter in [`adapter/`](adapter/). Start the adapter first: the window does not start it. See [desktop/README.md](desktop/README.md).
+
+The older guides under `docs/` still describe the removed PyQt window. Hardware, protocol and safety rules in them still apply.
 
 Read the [User Guide](docs/USER_GUIDE.md) before enabling an output. There is no public installer in this repository. Basic camera preview uses OpenCV/DirectShow. The optional, proprietary Dino-Lite DNX64 runtime is supplied separately and is not bundled. The app exposes supported exposure, brightness and LED on/off controls; LED intensity is not exposed on the current setup.
 
