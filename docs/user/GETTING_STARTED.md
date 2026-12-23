@@ -17,7 +17,10 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python app.py
+python -m adapter.server        # terminal 1: local adapter on 127.0.0.1:8765
+cd desktop
+npm install
+npm run tauri dev               # terminal 2 (from desktop/): the app window
 ```
 
 For development and source-only checks:

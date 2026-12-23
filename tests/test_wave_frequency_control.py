@@ -108,14 +108,3 @@ def test_live_frequency_change_during_wave_keeps_wave_ownership():
     assert current.kind == WAVEFORM
     assert current.token == wave_owner.token
     assert pump.get_driver_frequency(0) == 150
-
-
-def test_wave_page_no_longer_contains_mvp_read_only_or_active_frequency_lock():
-    source = (Path(__file__).parents[1] / "ui" / "pages" / "Waveform.py").read_text(
-        encoding="utf-8"
-    )
-    assert 'QLabel("Fixed for MVP")' not in source
-    assert '"Driver frequency\\n(read-only)"' not in source
-    assert 'self.frequency_edit.setReadOnly(True)' not in source
-    assert "Frequency locked while this driver group is active" not in source
-    assert "driver_group_busy" not in source

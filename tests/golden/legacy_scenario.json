@@ -1,0 +1,805 @@
+{
+ "description": "Recorded from the legacy PyQt app (last commit) with tests/fake_serial.py. Not hardware.",
+ "connect_writes": [
+  "V\r\n",
+  "DFOFF\r\n",
+  "L0\r\n",
+  "DFON\r\n"
+ ],
+ "steps": [
+  {
+   "action": [
+    "start",
+    1
+   ],
+   "writes": [
+    "F0=100\r\n",
+    "CS0=0\r\n",
+    "P1V100\r\n",
+    "P1ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     true,
+     100
+    ],
+    "2": [
+     false,
+     100
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "amplitude",
+    1,
+    150
+   ],
+   "writes": [
+    "P1V150\r\n"
+   ],
+   "channels": {
+    "1": [
+     true,
+     150
+    ],
+    "2": [
+     false,
+     100
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "amplitude",
+    2,
+    80
+   ],
+   "writes": [],
+   "channels": {
+    "1": [
+     true,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "frequency",
+    0,
+    150
+   ],
+   "writes": [
+    "F0=150\r\n"
+   ],
+   "channels": {
+    "1": [
+     true,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "waveform",
+    0,
+    "Rect."
+   ],
+   "writes": [],
+   "channels": {
+    "1": [
+     true,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "stop",
+    1
+   ],
+   "writes": [
+    "P1OFF\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "waveform",
+    0,
+    "Rect."
+   ],
+   "writes": [
+    "CS0=3\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "start",
+    2
+   ],
+   "writes": [
+    "F0=150\r\n",
+    "CS0=3\r\n",
+    "P2V80\r\n",
+    "P2ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "start",
+    5
+   ],
+   "writes": [
+    "F1=100\r\n",
+    "P5V100\r\n",
+    "P5ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     true,
+     100
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "amplitude",
+    5,
+    120
+   ],
+   "writes": [
+    "P5V120\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     true,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "frequency",
+    1,
+    180
+   ],
+   "writes": [
+    "F1=180\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     true,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "frequency",
+    2,
+    90
+   ],
+   "writes": [
+    "F2=90\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     true,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "start",
+    6
+   ],
+   "writes": [
+    "F2=90\r\n",
+    "P6V100\r\n",
+    "P6ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     true,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     true,
+     120
+    ],
+    "6": [
+     true,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "stop_all"
+   ],
+   "writes": [
+    "POFF\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "wave_run",
+    [
+     "Sine",
+     60,
+     140,
+     40,
+     100,
+     400,
+     1,
+     120
+    ],
+    3
+   ],
+   "writes": [
+    "F0=120\r\n",
+    "CS0=3\r\n",
+    "P3V65\r\n",
+    "P3ON\r\n",
+    "P3V97\r\n",
+    "P3V138\r\n",
+    "P3V97\r\n",
+    "P3OFF\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "wave_run",
+    [
+     "Square",
+     40,
+     200,
+     10,
+     100,
+     200,
+     2,
+     100
+    ],
+    4
+   ],
+   "writes": [
+    "F0=100\r\n",
+    "CS0=3\r\n",
+    "P4V41\r\n",
+    "P4ON\r\n",
+    "P4V194\r\n",
+    "P4V41\r\n",
+    "P4V194\r\n",
+    "P4OFF\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "wave_start",
+    [
+     "Sawtooth",
+     50,
+     150,
+     50,
+     5000,
+     15000,
+     1,
+     100
+    ],
+    2
+   ],
+   "writes": [
+    "F0=100\r\n",
+    "CS0=3\r\n",
+    "P2V57\r\n",
+    "P2ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "wave_stop",
+    2
+   ],
+   "writes": [
+    "P2OFF\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     false,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "start",
+    4
+   ],
+   "writes": [
+    "F0=100\r\n",
+    "CS0=3\r\n",
+    "P4V100\r\n",
+    "P4ON\r\n"
+   ],
+   "channels": {
+    "1": [
+     false,
+     150
+    ],
+    "2": [
+     false,
+     80
+    ],
+    "3": [
+     false,
+     100
+    ],
+    "4": [
+     true,
+     100
+    ],
+    "5": [
+     false,
+     120
+    ],
+    "6": [
+     false,
+     100
+    ]
+   }
+  },
+  {
+   "action": [
+    "disconnect"
+   ],
+   "writes": [
+    "POFF\r\n",
+    "DFOFF\r\n"
+   ],
+   "channels": {}
+  }
+ ],
+ "writes": [
+  "V\r\n",
+  "DFOFF\r\n",
+  "L0\r\n",
+  "DFON\r\n",
+  "F0=100\r\n",
+  "CS0=0\r\n",
+  "P1V100\r\n",
+  "P1ON\r\n",
+  "P1V150\r\n",
+  "F0=150\r\n",
+  "P1OFF\r\n",
+  "CS0=3\r\n",
+  "F0=150\r\n",
+  "CS0=3\r\n",
+  "P2V80\r\n",
+  "P2ON\r\n",
+  "F1=100\r\n",
+  "P5V100\r\n",
+  "P5ON\r\n",
+  "P5V120\r\n",
+  "F1=180\r\n",
+  "F2=90\r\n",
+  "F2=90\r\n",
+  "P6V100\r\n",
+  "P6ON\r\n",
+  "POFF\r\n",
+  "F0=120\r\n",
+  "CS0=3\r\n",
+  "P3V65\r\n",
+  "P3ON\r\n",
+  "P3V97\r\n",
+  "P3V138\r\n",
+  "P3V97\r\n",
+  "P3OFF\r\n",
+  "F0=100\r\n",
+  "CS0=3\r\n",
+  "P4V41\r\n",
+  "P4ON\r\n",
+  "P4V194\r\n",
+  "P4V41\r\n",
+  "P4V194\r\n",
+  "P4OFF\r\n",
+  "F0=100\r\n",
+  "CS0=3\r\n",
+  "P2V57\r\n",
+  "P2ON\r\n",
+  "P2OFF\r\n",
+  "F0=100\r\n",
+  "CS0=3\r\n",
+  "P4V100\r\n",
+  "P4ON\r\n",
+  "POFF\r\n",
+  "DFOFF\r\n"
+ ],
+ "messages": []
+}
