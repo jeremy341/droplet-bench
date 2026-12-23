@@ -24,7 +24,8 @@ npm run tauri dev
 ```
 
 The app does not start the adapter itself, and there is no installer that bundles Python yet. Closing the window
-asks the adapter to stop all outputs.
+asks the adapter to stop all outputs. If a board does not confirm, the window stays open once and shows
+why; closing again closes it.
 
 ## Checks
 

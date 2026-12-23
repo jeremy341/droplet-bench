@@ -4,6 +4,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, post, type AppState, type BoardState } from "./api";
+import { applyLayout } from "../pages/pumps/drivers";
 
 export type AdapterState =
   | { state: "connecting" }
@@ -43,6 +44,7 @@ export function InstrumentProvider({ children }: { children: ReactNode }) {
       if (!version.current) version.current = (await api.health()).version;
       const next = await api.state();
       if (mine !== sequence.current) return true;
+      applyLayout(next.layout);
       setData(next);
       setAdapter({ state: "online", version: version.current });
       return true;
@@ -78,6 +80,9 @@ export function InstrumentProvider({ children }: { children: ReactNode }) {
       await refresh();
     }
   }, [refresh]);
+
+  const alert = data?.alert;
+  useEffect(() => { if (alert) setError(alert); }, [alert]);
 
   const board = data?.boards.find((b) => b.port === data.activePort) ?? null;
   const anyOn = data?.boards.some((b) => b.channels.some((c) => c.on));

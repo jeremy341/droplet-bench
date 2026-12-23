@@ -74,7 +74,7 @@ POST_ROUTES: dict[str, Callable[[Service, dict], dict | None]] = {
     "/api/board/select": lambda s, b: s.select(str(b["port"])),
     "/api/board/rename": lambda s, b: s.rename(str(b["port"]), str(b["name"])),
     "/api/stop-all": lambda s, b: _refuse(s.stop_all()),
-    "/api/release": lambda s, b: s.shutdown(),
+    "/api/release": lambda s, b: _refuse(s.shutdown()),
     "/api/pump": _pump,
     "/api/pump/amplitude": lambda s, b: _refuse(
         s.board(b.get("port")).set_amplitude(int(b["channel"]), int(b["value"]))),

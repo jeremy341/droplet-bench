@@ -1,8 +1,9 @@
 /*
- * Fixed Multiboard layout and limits, copied from backend/driver_capabilities.py, protocol.py and
- * the legacy app's driver defaults. CH5 is the shipped default in data/driver_config.json
- * (lowdriver); the adapter cannot read that file yet.
+ * Multiboard layout and limits. The values here are the shipped data/driver_config.json; once the
+ * adapter answers, applyLayout() replaces them with the configured drivers.
  */
+import type { DriverLayout } from "../../app/api";
+
 export type DriverIndex = 0 | 1 | 2;
 
 export interface Driver {
@@ -23,6 +24,13 @@ export const DRIVERS: Driver[] = [
   { index: 1, name: "mp-Lowdriver", channels: [5], amplitude: [0, 150], frequency: [8, 800], carrier: false, quantization: "integer_vpp", bits: 8 },
   { index: 2, name: "mp-Driver", channels: [6], amplitude: [85, 250], frequency: [25, 226], carrier: false, quantization: "integer_vpp", bits: null },
 ];
+
+export function applyLayout(layout: DriverLayout[]) {
+  for (const { index, name, channels, frequency, amplitude, carrier, quantization, bits } of layout) {
+    const driver = DRIVERS.find((d) => d.index === index);
+    if (driver) Object.assign(driver, { name, channels, frequency, amplitude, carrier, quantization, bits });
+  }
+}
 
 export const driverFor = (channel: number) => DRIVERS.find((d) => d.channels.includes(channel))!;
 

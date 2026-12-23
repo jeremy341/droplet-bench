@@ -36,7 +36,9 @@ export function WavePage() {
   const save = async () => {
     const { id, libraryId, dirty, ...definition } = draft;
     const reply = await run<{ waveform: { id: string } }>("/api/waveforms/save", { definition: { ...definition, id: libraryId } });
-    if (reply) change({ libraryId: reply.waveform.id, dirty: false });
+    if (!reply) return;
+    // Mark the draft that was saved, even if another one is selected by now.
+    setWave((w) => ({ ...w, drafts: w.drafts.map((d) => (d.id === id ? { ...d, libraryId: reply.waveform.id, dirty: false } : d)) }));
   };
   const remove = async () => {
     if (!confirmDelete) return setConfirmDelete(true);

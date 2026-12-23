@@ -55,6 +55,8 @@ def driver_layout() -> list[dict]:
             "frequency": list(capability.frequency_limits),
             "amplitude": list(capability.amplitude_limits),
             "carrier": capability.supports_carrier_waveform,
+            "quantization": capability.wave_quantization,
+            "bits": capability.amplitude_control_bits,
         })
     return layout
 
@@ -182,9 +184,9 @@ class BoardSession:
 
     def start_manual(self, channel: int) -> PumpOperationResult:
         """Mirror of update_pump_enabled(channel, True) in the Pumps page."""
-        self._require_open()
         driver, state = self.channel(channel)
         with self._lock:
+            self._require_open()
             if self.owner_kind(channel) == "waveform":
                 raise BoardSessionError(f"A waveform is running on CH{channel}. Stop it first.")
             self.sync_frequencies()  # a finished wave leaves its own frequency on the driver
@@ -200,9 +202,9 @@ class BoardSession:
 
     def stop_manual(self, channel: int) -> PumpOperationResult:
         """Mirror of update_pump_enabled(channel, False) in the Pumps page."""
-        self._require_open()
         _, state = self.channel(channel)
         with self._lock:
+            self._require_open()
             if self.owner_kind(channel) == "waveform":
                 raise BoardSessionError(f"A waveform is running on CH{channel}. Stop it first.")
             result = self.pump_control.stop_manual(channel)
@@ -225,6 +227,7 @@ class BoardSession:
         driver, state = self.channel(channel)
         _check_range(driver["driver_index"], "amplitude", value)
         with self._lock:
+            self._require_open()
             owner = self.owner_kind(channel)
             if owner == "waveform":
                 raise BoardSessionError(f"A waveform is running on CH{channel}. Stop it first.")
@@ -243,10 +246,10 @@ class BoardSession:
 
     def set_frequency(self, driver_index: int, value: int) -> str:
         """Mirror of update_frequency(): a live, acknowledged F<d> write."""
-        self._require_open()
         driver = self.driver(driver_index)
         _check_range(driver_index, "frequency", value)
         with self._lock:
+            self._require_open()
             if not self.pump_control.set_driver_frequency(driver_index, value):
                 return "The board did not acknowledge the frequency."
             driver["frequency"] = value
@@ -254,9 +257,9 @@ class BoardSession:
 
     def set_waveform(self, driver_index: int, waveform: str) -> str:
         """Mirror of update_waveform(): only while every channel of the driver is free."""
-        self._require_open()
         driver = self.driver(driver_index)
         with self._lock:
+            self._require_open()
             if any(self.owner_kind(c["channel"]) is not None for c in driver["channels"]):
                 return "Stop every channel of this driver before changing the wave shape."
             if not capabilities_for_driver_index(driver_index, get_driver_config()).supports_carrier_waveform:
@@ -267,7 +270,21 @@ class BoardSession:
         return ""
 
     def stop_all(self) -> str:
-        """Mirror of Pumps.stop_all(): stop waves, then the global POFF."""
+        """Mirror of Pumps.stop_all(): stop waves, then the global POFF.
+
+        POFF never waits for a running transaction. But a start that is still sending could
+        switch its pump on after that POFF, so in that case stop again once it has finished.
+        """
+        idle = self._lock.acquire(blocking=False)
+        if not idle:
+            self._stop_outputs()
+            self._lock.acquire()
+        try:
+            return self._stop_outputs()
+        finally:
+            self._lock.release()
+
+    def _stop_outputs(self) -> str:
         self._require_open()
         self.wave_execution.stop_all(timeout=2.0)
         result = self.connection.send_sequence(("POFF",), timeout=1.0)
@@ -284,12 +301,12 @@ class BoardSession:
 
     def start_wave(self, definition: WaveformDefinition, channel: int) -> None:
         """Mirror of Waveform._on_test(). Raises ValueError/RuntimeError with the reason."""
-        self._require_open()
         driver, _ = self.channel(channel)
         compatibility = check_compatibility(definition, channel)
         if not compatibility.valid:
             raise BoardSessionError(compatibility.reason)
         with self._lock:
+            self._require_open()
             self.wave_execution.start(definition, channel, carrier_waveform=driver["waveform"])
 
     def stop_wave(self, channel: int) -> None:
@@ -345,6 +362,10 @@ class BoardSession:
 
     def close(self) -> None:
         """Mirror of app.py disconnect_board(). Raises if the board did not confirm POFF."""
+        with self._lock:  # let a running start finish, so nothing is sent after POFF
+            self._close()
+
+    def _close(self) -> None:
         if self.connection is None:
             return
         if self.wave_execution is not None:

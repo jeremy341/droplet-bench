@@ -74,9 +74,9 @@ class AnalyticsController:
             raise ValueError("Choose a video file (" + ", ".join(sorted(SUPPORTED_EXTENSIONS)) + ").")
         with self._lock:
             source = VideoSource(path)
+            source.open()  # a file that fails to open leaves the loaded one usable
             if self._source is not None:
                 self._source.release()
-            source.open()
             self._source = source
             self._result = None
             self._error = ""

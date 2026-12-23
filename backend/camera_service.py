@@ -6,7 +6,7 @@ portable preview, capture, recording, resolution, and FPS path. LED support is
 reported as a capability but deliberately has no visible UI control yet.
 
 The camera stack is intentionally split between this hardware service and the
-desktop Camera page (React/Tauri, planned). See ``docs/DEVELOPER_GUIDE.md`` for thread
+desktop Camera page (React/Tauri, through ``adapter/camera.py``). See ``docs/DEVELOPER_GUIDE.md`` for thread
 ownership, fixed AM4113T(R9) modes, recording timing, and DNX64 fallback.
 """
 

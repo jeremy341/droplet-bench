@@ -86,6 +86,7 @@ class Service:
         self.waveforms = WaveformLibrary(waveform_path)
         self.session_manager = SessionManager()
         self._activity: deque = deque(maxlen=50)
+        self.alert: str | None = None  # a failed shutdown, shown by the UI
 
     def log(self, text: str) -> None:
         self._activity.appendleft({"at": datetime.now().strftime("%H:%M:%S"), "text": text})
@@ -291,7 +292,7 @@ class Service:
         for session in list(self.boards.values()):
             try:
                 boards.append({**session.snapshot(), "sensors": self.sensors.board_snapshot(session.port)})
-            except BoardSessionError:
+            except (BoardSessionError, AttributeError):
                 continue  # disconnected while we were reading
         return {
             "boards": boards,
@@ -302,20 +303,31 @@ class Service:
             "sessions": self.session_files(),
             "session": self.session_manager.session_path.stem if self.session_manager.session_path else None,
             "activity": list(self._activity),
+            "alert": self.alert,
         }
 
     # -- shutdown ------------------------------------------------------------
 
-    def shutdown(self) -> None:
-        """app.py close_all_connections(): stop workers and leave every board in a safe state."""
-        self.sensors.stop_logging()
-        self.analytics.shutdown()
-        self.camera.stop()
+    def shutdown(self) -> str:
+        """app.py close_all_connections(): leave every board in a safe state, then stop workers.
+
+        Pumps go first: stopping a camera can take seconds. Returns the reasons any board did
+        not confirm, or "".
+        """
+        errors = []
         for port in list(self.boards):
             try:
                 self.disconnect(port)
             except Exception as exc:
-                print(f"Could not stop the board on {port}: {exc}")
+                errors.append(f"{port}: {exc}")
+        self.sensors.stop_logging()
+        self.analytics.shutdown()
+        self.camera.stop()
+        self.alert = f"Outputs may still be on. {' '.join(errors)}" if errors else None
+        if self.alert:
+            self.log(self.alert)
+            print(self.alert)
+        return self.alert or ""
 
 
 __all__ = ["Service", "SessionError", "definition_from_json", "definition_to_json"]

@@ -6,27 +6,36 @@
 
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 /// Stop outputs, camera and logging, as the previous app did when its window closed.
-fn release_hardware() {
+/// False when the adapter did not confirm that every board is off.
+fn release_hardware() -> bool {
     let address = SocketAddr::from(([127, 0, 0, 1], 8765));
     let Ok(mut stream) = TcpStream::connect_timeout(&address, Duration::from_secs(1)) else {
-        return; // no adapter, so nothing is connected
+        return true; // no adapter, so nothing is connected
     };
     let _ = stream.set_read_timeout(Some(Duration::from_secs(10)));
     let request = "POST /api/release HTTP/1.1\r\nHost: 127.0.0.1:8765\r\nOrigin: http://tauri.localhost\r\n\
                    Content-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}";
-    if stream.write_all(request.as_bytes()).is_ok() {
-        let _ = stream.read_to_end(&mut Vec::new()); // wait until the outputs are off
+    if stream.write_all(request.as_bytes()).is_err() {
+        return false;
     }
+    let mut reply = Vec::new();
+    let _ = stream.read_to_end(&mut reply); // wait until the outputs are off
+    reply.split(|&b| b == b'\r').next().is_some_and(|status| status.windows(5).any(|w| w == b" 200 "))
 }
 
 fn main() {
+    // A second close always goes through, so a stuck board cannot trap the window.
+    let warned = AtomicBool::new(false);
     tauri::Builder::default()
-        .on_window_event(|_window, event| {
-            if let tauri::WindowEvent::CloseRequested { .. } = event {
-                release_hardware();
+        .on_window_event(move |_window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if !release_hardware() && !warned.swap(true, Ordering::SeqCst) {
+                    api.prevent_close();
+                }
             }
         })
         .run(tauri::generate_context!())

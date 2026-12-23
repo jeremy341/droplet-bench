@@ -33,6 +33,8 @@ export interface DriverLayout {
   frequency: [number, number];
   amplitude: [number, number];
   carrier: boolean;
+  quantization: "highdriver4_5bit" | "integer_vpp";
+  bits: number | null;
 }
 
 export interface AppState {
@@ -44,6 +46,7 @@ export interface AppState {
   sessions: string[];
   session: string | null;
   activity: { at: string; text: string }[];
+  alert: string | null;
 }
 
 export interface WaveDefinitionJson {
