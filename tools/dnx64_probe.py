@@ -16,7 +16,7 @@ from backend.camera_service import _Dnx64Controller, _dnx64_candidate_paths
 
 
 def main() -> int:
-    print("FluidicStudio DNX64 probe")
+    print("Droplet Bench DNX64 probe")
     print(f"OS: {platform.platform()}")
     print(f"Python architecture: {struct.calcsize('P') * 8}-bit")
     print(f"DNX64_DLL override: {os.environ.get('DNX64_DLL') or '<not set>'}")

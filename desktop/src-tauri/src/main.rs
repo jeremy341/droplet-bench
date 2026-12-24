@@ -1,4 +1,4 @@
-// Windows host for the FluidicStudio React UI.
+// Windows host for the Droplet Bench React UI.
 // The Python adapter is a separate process on loopback (127.0.0.1:8765). The host does not
 // proxy hardware commands: the WebView talks to the adapter directly, as allowed by the CSP.
 // The one exception is closing the window, which asks the adapter to stop every output.
@@ -39,5 +39,5 @@ fn main() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("error while running FluidicStudio");
+        .expect("error while running Droplet Bench");
 }

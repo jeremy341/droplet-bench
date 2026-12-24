@@ -1,4 +1,4 @@
-# FluidicStudio Code Audit — GAUNTLET Report
+# Droplet Bench Code Audit — GAUNTLET Report
 
 Date: 2026-10-01 · Branch: `main` · Method: 3-agent reconnaissance swarm + 4 independent
 specialist slots (Architect / Implementer / Investigator / Adversarial Reviewer),

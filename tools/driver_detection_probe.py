@@ -231,7 +231,7 @@ def main() -> int:
                     )
     except serial.SerialException as exc:
         print(f"Serial error: {exc}")
-        print("Close FluidicStudio/Bartels software if it currently owns the COM port.")
+        print("Close Droplet Bench/Bartels software if it currently owns the COM port.")
         return 2
 
     report = build_report(

@@ -75,7 +75,7 @@ def summarize(probes: list[dict[str, Any]]) -> dict[str, Any]:
             "note": (
                 "A consistent labelled capture is evidence, not a production mapping. "
                 "Repeat each known hardware configuration and resolve any shared fingerprints "
-                "before adding a decoder to FluidicStudio."
+                "before adding a decoder to Droplet Bench."
             ),
         },
     }

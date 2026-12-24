@@ -1,6 +1,6 @@
 # Testing and Hardware Diagnostics
 
-FluidicStudio controls physical hardware, so debugging should proceed from the
+Droplet Bench controls physical hardware, so debugging should proceed from the
 hardware/transport boundary upward instead of changing UI code first.
 
 ## 1. Normal software test command

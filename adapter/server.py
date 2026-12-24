@@ -113,7 +113,7 @@ class AdapterHandler(BaseHTTPRequestHandler):
     service: Service
     token: str
 
-    server_version = f"FluidicStudioAdapter/{ADAPTER_VERSION}"
+    server_version = f"DropletBenchAdapter/{ADAPTER_VERSION}"
 
     def log_message(self, format: str, *args) -> None:  # keep stdout quiet for the desktop host
         return
@@ -287,7 +287,7 @@ def main() -> None:
     for name in ("SIGTERM", "SIGBREAK"):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), _interrupt)
-    print(f"FluidicStudio adapter {ADAPTER_VERSION} listening on http://{HOST}:{server.server_port}")
+    print(f"Droplet Bench adapter {ADAPTER_VERSION} listening on http://{HOST}:{server.server_port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

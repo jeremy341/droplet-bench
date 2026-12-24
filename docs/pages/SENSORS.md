@@ -38,7 +38,7 @@ Actual availability depends on what the connected board reports. UI metadata is 
 Firmware liquid-flow values are parsed as mL/min and converted exactly once in `backend/protocol.py`:
 
 ```text
-firmware mL/min × 1000 → FluidicStudio µL/min
+firmware mL/min × 1000 → Droplet Bench µL/min
 ```
 
 After that conversion, the value must remain in µL/min throughout the normal app/CSV path. A second conversion is a bug.

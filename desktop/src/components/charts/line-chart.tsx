@@ -73,7 +73,7 @@ export interface LineChartProps {
    * leave headroom above the series. Default: data max.
    */
   yScaleDomainMax?: number;
-  /** FluidicStudio: fixed y-domain of the default axis, e.g. [-5, 5]. */
+  /** Droplet Bench: fixed y-domain of the default axis, e.g. [-5, 5]. */
   yDomain?: [number, number];
   /** Inline container styles (e.g. fixed height for brush strip). */
   style?: CSSProperties;
@@ -207,7 +207,7 @@ export function LineChart({
     [onPhaseChange]
   );
 
-  // FluidicStudio: forwarded to the shell, which already supports overrides.
+  // Droplet Bench: forwarded to the shell, which already supports overrides.
   const yMin = yDomain?.[0];
   const yMax = yDomain?.[1];
   const yDomainOverrides = useMemo(

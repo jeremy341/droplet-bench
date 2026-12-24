@@ -1,4 +1,4 @@
-# FluidicStudio design system
+# Droplet Bench design system
 
 Visual contract: [Orchard redesign spec](../../docs/superpowers/specs/2026-11-28-orchard-visual-redesign-design.md) for layout and spacing. Colours, fonts and radii follow the MIRA website, which replaces the Orchard palette. Runtime and layout decisions in the [console spec](../../docs/superpowers/specs/2026-11-17-instrument-console-design.md) still apply.
 

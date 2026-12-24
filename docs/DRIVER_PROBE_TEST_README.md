@@ -13,7 +13,7 @@ P6V?
 ```
 
 It does not start a pump, change amplitude, stop pumps, or start the sensor
-stream. Close FluidicStudio and the PyQt app first.
+stream. Close Droplet Bench and the PyQt app first.
 
 ```powershell
 cd "Z:\Lin\Jeremy Darko\Microdroples Ui"

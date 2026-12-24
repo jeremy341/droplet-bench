@@ -1,6 +1,6 @@
 # Runtime Data, Configuration and Sessions
 
-This document explains what FluidicStudio stores, where it stores it and which
+This document explains what Droplet Bench stores, where it stores it and which
 files are safe to edit or commit.
 
 The path source of truth is `backend/application_paths.py`.
@@ -44,7 +44,7 @@ Current directories:
 user_data/
 ├─ captures/       camera photos/videos
 ├─ sensor_logs/    sensor CSVs
-├─ sessions/       saved FluidicStudio sessions
+├─ sessions/       saved Droplet Bench sessions
 ├─ diagnostics/    hardware probe/capture output
 ├─ exports/        exported files
 └─ analytics/      cached/persisted Analytics data

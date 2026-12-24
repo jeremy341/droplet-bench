@@ -8,7 +8,7 @@ __pycache__/
 # Proprietary Dino-Lite runtime; code integrations may be committed, vendor binaries may not.
 vendor/dnx64/
 
-# Generated FluidicStudio runtime data
+# Generated Droplet Bench runtime data
 user_data/*.json
 user_data/captures/*
 !user_data/captures/.gitkeep

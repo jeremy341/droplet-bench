@@ -34,7 +34,7 @@ export function App() {
   const Current = PAGES[route];
 
   useEffect(() => {
-    document.title = `${ROUTES.find((r) => r.id === route)!.label} · FluidicStudio`;
+    document.title = `${ROUTES.find((r) => r.id === route)!.label} · Droplet Bench`;
     main.current?.scrollTo(0, 0);
   }, [route]);
 

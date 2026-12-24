@@ -1,16 +1,16 @@
 # Dino-Lite DNX64 API Reference and Integration Status
 
 This document inventories the DNX64 functionality represented by the
-FluidicStudio wrappers and explains what is actually used by the product. The
+Droplet Bench wrappers and explains what is actually used by the product. The
 proprietary DNX64 runtime is an external prerequisite; it is not bundled or
 tracked in this repository.
 
 It exists so a future developer does not expose a Dino-Lite feature merely
 because a ctypes method happens to exist.
 
-## 1. What DNX64 is used for in FluidicStudio
+## 1. What DNX64 is used for in Droplet Bench
 
-FluidicStudio intentionally separates two responsibilities:
+Droplet Bench intentionally separates two responsibilities:
 
 ```text
 video frames / resolution / FPS / recording
@@ -70,7 +70,7 @@ Keep the original vendor notice/license files unchanged.
 returned by `Init()`.
 
 Some tested runtime combinations can return a false-ish `Init` result while the
-device becomes available immediately afterward. FluidicStudio therefore treats
+device becomes available immediately afterward. Droplet Bench therefore treats
 successful enumeration/identity/control readback as stronger evidence.
 
 Production readiness sequence:
@@ -128,7 +128,7 @@ GetExposureValue(index)
 SetExposureValue(index, value)
 ```
 
-FluidicStudio maps a practical UI percentage to a software policy range rather
+Droplet Bench maps a practical UI percentage to a software policy range rather
 than exposing the entire theoretical driver range directly. The exact camera
 model/runtime still requires bench readback before this is called validated.
 
@@ -141,7 +141,7 @@ SetLEDState(index, 0/1)
 The vendor wrapper notes that LED control requires the preview to be established
 and is not applicable to some camera families.
 
-FluidicStudio currently exposes **LED ON/OFF only**.
+Droplet Bench currently exposes **LED ON/OFF only**.
 
 ## 7. API inventory and product status
 
@@ -149,7 +149,7 @@ The following table covers methods represented by `backend/dnx64_vendor.py`.
 “Present” means the wrapper has a method; it does not automatically mean the
 connected AM4113T supports it.
 
-| API | Purpose | Feature dependency | FluidicStudio status |
+| API | Purpose | Feature dependency | Droplet Bench status |
 | --- | --- | --- | --- |
 | `Init` | initialize DNX64 control object | none | production-used |
 | `GetVideoDeviceCount` | enumerate video devices | none | production-used |
@@ -194,7 +194,7 @@ connected AM4113T supports it.
 Dino-Lite describes FLC as allowing quadrant switching and six luminance levels
 on supported models.
 
-FluidicStudio currently has backend pieces for:
+Droplet Bench currently has backend pieces for:
 
 ```text
 SetFLCSwitch
@@ -243,7 +243,7 @@ another safe action. The callback binding is not currently production-tested.
 
 Lens position methods exist for compatible hardware. The public Dino-Lite
 feature name EDOF usually refers to extended depth-of-field workflows, while the
-wrapper exposes lower-level lens-position operations. FluidicStudio does not
+wrapper exposes lower-level lens-position operations. Droplet Bench does not
 currently implement focus stacking or motor focus.
 
 ### AXI / Aim Point
@@ -255,7 +255,7 @@ are not integrated.
 ### Wi-Fi APIs
 
 The vendor wrapper has Wi-Fi image/capability/resolution methods, but the current
-FluidicStudio camera architecture targets a USB Dino-Lite with DirectShow.
+Droplet Bench camera architecture targets a USB Dino-Lite with DirectShow.
 Treat Wi-Fi support as a separate future backend, not as a small checkbox added
 to the existing USB path.
 
@@ -300,7 +300,7 @@ using a currently-unused API:
 
 ## 10. `GetConfig` and capability masks
 
-FluidicStudio currently uses the vendor `config` value as a **hint**, for example
+Droplet Bench currently uses the vendor `config` value as a **hint**, for example
 checking bit `0x02` for FLC support in `camera_service.py`.
 
 A capability bit means “the SDK/model advertises this feature,” not “our current

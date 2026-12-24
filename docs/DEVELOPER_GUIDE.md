@@ -1,6 +1,6 @@
-# FluidicStudio Developer Guide
+# Droplet Bench Developer Guide
 
-This is the handoff document for developers continuing FluidicStudio. Detailed subsystem behavior is intentionally split into specialist documents and per-page guides instead of being repeated here. Read [developer documentation](developer/INDEX.md) for the audience-specific route and [hardware validation matrix](developer/HARDWARE_VALIDATION_MATRIX.md) before calling a capability validated.
+This is the handoff document for developers continuing Droplet Bench. Detailed subsystem behavior is intentionally split into specialist documents and per-page guides instead of being repeated here. Read [developer documentation](developer/INDEX.md) for the audience-specific route and [hardware validation matrix](developer/HARDWARE_VALIDATION_MATRIX.md) before calling a capability validated.
 
 ## 1. First principle: one backend state, multiple views
 

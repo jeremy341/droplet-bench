@@ -84,7 +84,7 @@ CH6     → mp-Driver
 `backend/driver_capabilities.py` converts that configuration into:
 
 - amplitude range;
-- normal FluidicStudio frequency range;
+- normal Droplet Bench frequency range;
 - hardware frequency range metadata;
 - carrier-waveform support;
 - amplitude quantization model.
@@ -245,7 +245,7 @@ Current minimum amplitude step duration:
 20 ms
 ```
 
-This is a conservative FluidicStudio policy for the Windows → USB serial →
+This is a conservative Droplet Bench policy for the Windows → USB serial →
 Multiboard path, not a claim that the Bartels serial protocol itself specifies
 20 ms as an absolute minimum.
 
@@ -255,7 +255,7 @@ normal Windows USB serial stack are deterministic.
 ## 12. Highdriver4 quantization
 
 The Highdriver4 has a 5-bit amplitude setting model (31 nonzero steps in the
-current modelling). FluidicStudio accepts integer Vpp commands but
+current modelling). Droplet Bench accepts integer Vpp commands but
 `waveform_engine.py` models representable values so generated Waves do not
 pretend every integer Vpp corresponds to a distinct physical level.
 

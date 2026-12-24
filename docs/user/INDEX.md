@@ -1,6 +1,6 @@
-# FluidicStudio user documentation
+# Droplet Bench user documentation
 
-This is the task-oriented entry point for operating FluidicStudio. The detailed
+This is the task-oriented entry point for operating Droplet Bench. The detailed
 page documents remain in `docs/pages/` so existing links stay stable; this index
 is the user-facing route through them.
 

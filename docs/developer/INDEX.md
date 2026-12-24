@@ -1,4 +1,4 @@
-# FluidicStudio developer documentation
+# Droplet Bench developer documentation
 
 This is the engineering entry point. Existing root-level technical documents
 remain canonical to preserve stable links; this index separates developer

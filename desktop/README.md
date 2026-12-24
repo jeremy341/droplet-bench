@@ -1,4 +1,4 @@
-# FluidicStudio desktop (React + Tauri)
+# Droplet Bench desktop (React + Tauri)
 
 The desktop front end. The look follows the Orchard manner (flat tinted blocks, docs-style sidebar, concentric
 radii, Allo) with one muted slate accent; red is only for stop and danger. Orchard is AGPL and none of its code
@@ -44,7 +44,7 @@ PyQt app doing the same actions (`tests/golden/legacy_scenario.json`), against a
 - `app/` shell: sidebar, instrument bar, hash routing (`#pumps`), adapter API, shared instrument state.
 - `ui/` component kit. Pages import from `../ui` only.
 - `components/charts/` Bklit UI line chart and y axis (installed with `npx shadcn add @bklit/line-chart`, see
-  `components.json`). Local changes are marked `FluidicStudio`. Pages use the wrapper in `ui/chart.tsx`.
+  `components.json`). Local changes are marked `Droplet Bench`. Pages use the wrapper in `ui/chart.tsx`.
 - `pages/` one file or folder per route.
 
 ## Status

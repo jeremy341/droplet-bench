@@ -1,6 +1,6 @@
 # Hardware and Board Architecture
 
-This document explains how FluidicStudio maps software concepts to the physical laboratory hardware. Read this before changing pump-driver rules, serial commands, sensor handling, or board configuration.
+This document explains how Droplet Bench maps software concepts to the physical laboratory hardware. Read this before changing pump-driver rules, serial commands, sensor handling, or board configuration.
 
 For the exact serial command/ACK/reply lifecycle, see [Multiboard Communication](BOARD_COMMUNICATION.md). For manual pump and automatic Wave ownership/execution semantics, see [Pump + Wave Engine](PUMP_WAVE_ENGINE.md).
 
@@ -89,7 +89,7 @@ The allowed configuration model is intentionally narrow:
 - CH5: `lowdriver` or `highdriver`
 - CH6: `mp_driver`
 
-Changing JSON does not change the hardware. Power the board down before changing a physical driver, update the file to match the real module, and restart FluidicStudio because the configuration is cached once per process.
+Changing JSON does not change the hardware. Power the board down before changing a physical driver, update the file to match the real module, and restart Droplet Bench because the configuration is cached once per process.
 
 ## 5. Capability model
 
@@ -102,7 +102,7 @@ Driver limits live in `backend/driver_capabilities.py`. Pages should consume tho
 | mp-Lowdriver | 0–150 Vpp | 8–800 Hz | No | Hardware frequency range is wider than the app policy range |
 | mp-Driver | 85–250 Vpp | 25–226 Hz | No | CH6 |
 
-These are FluidicStudio capability/policy values. Do not describe them as measured pump flow-rate limits.
+These are Droplet Bench capability/policy values. Do not describe them as measured pump flow-rate limits.
 
 ## 6. Pump ownership and interlocks
 
@@ -139,13 +139,13 @@ This distinction is deliberate and must remain consistent in Pumps, Wave, Worksp
 
 Sensor command definitions and reply parsing live in `backend/protocol.py`. Parsed sensor events are produced by the serial layer and distributed to views through the existing sensor data path.
 
-For liquid flow, the firmware value arrives in mL/min and is normalized **once** at the protocol boundary to FluidicStudio's display/logging unit:
+For liquid flow, the firmware value arrives in mL/min and is normalized **once** at the protocol boundary to Droplet Bench's display/logging unit:
 
 ```text
 mL/min from firmware
         × 1000 once
         ↓
-µL/min inside FluidicStudio
+µL/min inside Droplet Bench
 ```
 
 Do not apply another ×1000 conversion in UI, logging, Workspace, or Analytics.
@@ -154,7 +154,7 @@ The current sensor UI also has definitions for pressure, gas flow, and analog ch
 
 ## 9. Camera boundary
 
-The Dino-Lite does not run through the Multiboard. FluidicStudio deliberately separates:
+The Dino-Lite does not run through the Multiboard. Droplet Bench deliberately separates:
 
 - frame acquisition through OpenCV/DirectShow;
 - Dino-Lite controls through DNX64 when available.

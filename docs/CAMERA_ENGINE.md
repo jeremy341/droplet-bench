@@ -20,7 +20,7 @@ Workspace must never open “camera #2” simply to render its own preview.
 
 ## 2. Two cooperating hardware paths
 
-FluidicStudio intentionally separates video from Dino-Lite-specific controls.
+Droplet Bench intentionally separates video from Dino-Lite-specific controls.
 
 ### OpenCV / DirectShow
 
