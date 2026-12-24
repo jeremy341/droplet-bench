@@ -1,4 +1,4 @@
-# FluidicStudio Code Audit — Round 2 (post-fix sweep)
+# Droplet Bench Code Audit — Round 2 (post-fix sweep)
 
 Date: 2026-10-01 · Branch `main` · Baseline `1191f78` · Method: 20 parallel read-only
 specialist agents over non-overlapping slices, cross-examined, deduplicated, and the

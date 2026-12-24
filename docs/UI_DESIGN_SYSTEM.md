@@ -1,7 +1,7 @@
 # UI Design System and PyQt/QSS Conventions
 
 This document records the visual and interaction conventions used across
-FluidicStudio so a future developer does not have to infer the design system
+Droplet Bench so a future developer does not have to infer the design system
 from a large QSS/UI surface whose effective styling is split across QSS, design
 tokens, and page-local code.
 
@@ -20,7 +20,7 @@ before a future UI redesign.
 
 ## 1. Design direction
 
-FluidicStudio uses a restrained laboratory-control UI:
+Droplet Bench uses a restrained laboratory-control UI:
 
 - light neutral application background;
 - pale green sidebar;
@@ -79,7 +79,7 @@ Do not add a second unrelated accent color for ordinary selection states.
 
 ## 4. QSS object-name strategy
 
-FluidicStudio relies heavily on Qt `objectName` selectors:
+Droplet Bench relies heavily on Qt `objectName` selectors:
 
 ```text
 #driverCard

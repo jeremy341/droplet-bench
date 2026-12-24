@@ -1,6 +1,6 @@
-# FluidicStudio Documentation Index
+# Droplet Bench Documentation Index
 
-This file is the navigation hub for the FluidicStudio handoff documentation.
+This file is the navigation hub for the Droplet Bench handoff documentation.
 The goal is that a new developer can learn the architecture and hardware rules
 from Markdown before opening large PyQt or backend modules.
 

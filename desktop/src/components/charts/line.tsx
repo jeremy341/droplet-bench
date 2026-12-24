@@ -196,7 +196,7 @@ function LineSeriesStroke({
         d={animatedPathD}
         fill="none"
         filter={filter}
-        // FluidicStudio: React 18 types, the ref object is nullable there.
+        // Droplet Bench: React 18 types, the ref object is nullable there.
         ref={pathRef as RefObject<SVGPathElement> | undefined}
         stroke={visibleStroke}
         strokeDasharray={strokeDasharray}

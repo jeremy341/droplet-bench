@@ -1,61 +1,107 @@
-# FluidicStudio
+# Droplet Bench
 
-FluidicStudio puts pump control, sensor traces and microscope video in one Windows desktop app for a microfluidics bench. You can drive a Bartels mp-Multiboard2 manually or from a generated waveform, log sensor readings to CSV, record from a Dino-Lite camera, and analyze droplets in saved video afterward.
+A Windows desktop app for running a microfluidics bench. It drives the pumps on a Bartels mp-Multiboard2, plots and logs sensor readings, records from a Dino-Lite microscope camera, and measures droplets in the videos you record. You do all of that in one window instead of juggling several tools. It is an independent project, not made or endorsed by Bartels Mikrotechnik or Dino-Lite.
 
-## Run from source
+> [!IMPORTANT]
+> The React + Tauri version has only been tested against a simulated board. It hasn't run on a real Multiboard or camera yet, so check every output on the bench before you rely on it.
 
-Use Windows 10 or 11, Python 3.11 or newer, Node.js, and Rust (for Tauri). From the repository root:
+![Pumps page with six channels, CH1 switched on](docs/images/pumps.png)
+
+*Pumps. Screenshots were taken with a simulated board.*
+
+## What you can do with it
+
+- **Run pumps by hand.** Set frequency and amplitude, and switch each of the six channels on or off. **Stop all** is always in the top bar.
+- **Run waveforms.** Build a triangle, sine, sawtooth or square amplitude pattern, preview the steps, and save it to reuse.
+- **Watch and log sensors.** Live plots, with CSV logging.
+- **Use the microscope.** Preview, take photos, record video, and adjust exposure, brightness and the LED.
+- **Analyze droplets.** Open a recording to get droplet count, length, velocity, spacing and generation rate, then export them as CSV.
+- **Put two tools side by side** in the Workspace, and save your setup as a session.
+
+![Wave page showing a triangle waveform preview](docs/images/wave.png)
+
+![Workspace with pump control beside live sensor data](docs/images/workspace.png)
+
+Valves aren't supported yet. That page is a placeholder.
+
+## Get it running
+
+There's no installer yet. You'll need Windows 10 or 11 and Python 3.11 or newer.
+
+The app has two parts: a small Python service that talks to the hardware, and the window you click around in.
+
+**Quickest way:** download `droplet-bench.exe` and the source zip from the same [release](https://github.com/jeremy341/droplet-bench/releases). Unzip the source, start the service from it as in terminal 1 below, then open the `.exe`.
+
+**From source:** you'll also need Node.js and Rust, and you run one terminal for each part.
+
+**Terminal 1**, from the project folder:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m adapter.server        # terminal 1: local adapter on 127.0.0.1:8765
+python -m adapter.server
+```
+
+**Terminal 2**, also from the project folder:
+
+```powershell
 cd desktop
 npm install
-npm run tauri dev               # terminal 2 (from desktop/): the app window
+npm run tauri dev
 ```
 
-The app is a React + Tauri window that talks to the Python backend through the local adapter in [`adapter/`](adapter/). Start the adapter first: the window does not start it. See [desktop/README.md](desktop/README.md).
+Start terminal 1 first, because the window doesn't start the Python service for you.
 
-The older guides under `docs/` still describe the removed PyQt window. Hardware, protocol and safety rules in them still apply.
+### Getting DNX64 for the microscope (optional)
 
-Read the [User Guide](docs/USER_GUIDE.md) before enabling an output. There is no public installer in this repository. Basic camera preview uses OpenCV/DirectShow. The optional, proprietary Dino-Lite DNX64 runtime is supplied separately and is not bundled. The app exposes supported exposure, brightness and LED on/off controls; LED intensity is not exposed on the current setup.
+Basic camera preview works without it. Some microscope controls need DNX64, Dino-Lite's software development kit (SDK). It's proprietary, so it isn't included here and you have to request your own copy. Dino-Lite says it's free, but you sign a license agreement first.
 
-## How the bench is connected
+1. **Request it.**
+   - In North or South America, use the form on [Dino-Lite US's SDK page](https://www.dinolite.us/support/about-the-dino-lite-sdk/). They say a download link arrives within 1 to 2 business days.
+   - Anywhere else, ask your [local Dino-Lite distributor](https://www.dino-lite.com/contact01.php).
+2. **Install it.** You need `DNX64.dll`, `DNX32.dll` and `libusbK.dll`, all three in the same folder. With the usual 64-bit Python, `DNX64.dll` must be the 64-bit one.
+3. **Tell the app where it is.** Any one of these works:
+   - Put the three files in `C:\Program Files\DNX64\`.
+   - Or put them in `vendor\dnx64\` inside the project folder. Git ignores that folder.
+   - Or keep them elsewhere and point to the DLL before starting the Python service: `$env:DNX64_DLL = "D:\path\to\DNX64.dll"`
+4. **Restart the Python service** and reconnect the camera.
 
-```text
-Windows PC
-├─ USB serial → Bartels mp-Multiboard2
-│  ├─ Driver 0 / F0 → CH1–CH4 (mp-Highdriver4)
-│  ├─ Driver 1 / F1 → CH5 (mp-Lowdriver)
-│  ├─ Driver 2 / F2 → CH6 (mp-Driver)
-│  └─ sensor measurements → live history and CSV
-└─ USB video → Dino-Lite → previews / captures → offline video Analytics
-```
+The app looks for `DNX64_DLL` first, then `vendor\dnx64\`, then `Program Files`. For more, see the [DNX64 reference](docs/DNX64_REFERENCE.md) and Dino-Lite's [Python examples](https://github.com/dino-lite/DNX64-Python-API).
 
-That is the shipped [driver configuration](data/driver_config.json), not an automatic hardware scan. Verify it against the physical board. CH1–CH4 have independent amplitude and on/off controls but share driver-level frequency and carrier settings. Manual Pumps and Wave can use different channels simultaneously; they cannot both own the same channel.
+## Before you switch anything on
 
-The two-panel Workspace uses the same pump, sensor, wave and camera state as the full pages, including one shared camera runtime. Session restore brings back setup and saved data; it does not automatically start previous outputs. A missing acknowledgement or dropped serial connection leaves the physical pump state **unknown**. Verify the state on the bench rather than assuming a disconnect turned the pumps off.
+Read the [User Guide](docs/USER_GUIDE.md) and check that your board matches the app's assumptions:
 
-## What is still open
+| Channels | Driver | Shared frequency |
+|---|---|---|
+| CH1 to CH4 | mp-Highdriver4 | F0 |
+| CH5 | mp-Lowdriver | F1 |
+| CH6 | mp-Driver | F2 |
 
-- Driver fingerprint tools are for research. Production driver selection still comes from configuration.
-- Valves are a placeholder, and Analytics processes recorded video rather than individual photos.
-- A software code path is not a bench validation for every board, driver or sensor. The historical droplet videos and result manifests are not tracked, so the old benchmark cannot be reproduced from a clean clone.
+The app doesn't detect drivers. It reads them from [`data/driver_config.json`](data/driver_config.json), so edit that file if your hardware differs.
 
-Generated logs, captures, sessions and exports go in [`user_data/`](user_data/). Keep real experiment data out of Git.
+Also worth knowing:
 
-## Develop and troubleshoot
+- CH1 to CH4 have their own amplitude and on/off switch, but share one frequency and wave shape.
+- A channel can be run by hand or by a waveform, not both at once.
+- If the board stops answering or the cable drops, **don't assume the pumps are off**. Look at the bench.
+- Loading a session restores settings. It never switches an output back on.
+
+## Working on the code
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The local suite includes software tests and environment-dependent checks. A run without hardware or vendor dependencies does not establish physical behavior.
+Tests run without hardware, so passing tests don't prove anything about physical behaviour. Some also depend on vendor files that aren't in the repository.
 
-- [User docs](docs/user/INDEX.md) and [page guides](docs/INDEX.md)
-- [Developer docs](docs/developer/INDEX.md), [app architecture](docs/SOFTWARE_ARCHITECTURE.md), and [board protocol](docs/BOARD_COMMUNICATION.md)
-- [Hardware limits](docs/HARDWARE_LIMITATIONS.md) and [testing and diagnostics](docs/TESTING_DIAGNOSTICS.md)
-- [Camera engine](docs/CAMERA_ENGINE.md), [Analytics engine](docs/ANALYTICS_ENGINE.md), and [roadmap](docs/FUTURE_ROADMAP.md)
+| Folder | What's in it |
+|---|---|
+| [`desktop/`](desktop/README.md) | The React + Tauri window |
+| [`adapter/`](adapter/) | The local service between the window and the hardware code |
+| [`backend/`](backend/) | Serial protocol, waveforms, camera, logging and analytics |
+| `user_data/` | Your logs, captures and sessions. Keep real experiment data out of Git. |
+
+More detail: [architecture](docs/SOFTWARE_ARCHITECTURE.md), [board protocol](docs/BOARD_COMMUNICATION.md), [hardware limits](docs/HARDWARE_LIMITATIONS.md), [troubleshooting](docs/TESTING_DIAGNOSTICS.md) and the [full index](docs/INDEX.md). Some of these guides still describe the old PyQt window. Their hardware and safety rules still apply.

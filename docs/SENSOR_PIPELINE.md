@@ -5,7 +5,7 @@ Sensors page, Workspace, CSV and integrated volume.
 
 ## 1. Current primary sensor path
 
-The primary sensor path implemented for FluidicStudio is the Sensirion
+The primary sensor path implemented for Droplet Bench is the Sensirion
 SLF3S-1300F liquid-flow path through the Multiboard. Keep software-tested,
 bench-validated and vendor-described evidence separate.
 
@@ -76,7 +76,7 @@ Liquid-flow firmware value:
 mL/min
 ```
 
-FluidicStudio internal/display value:
+Droplet Bench internal/display value:
 
 ```text
 µL/min
@@ -295,7 +295,7 @@ A complete integration should answer all of these:
 2. Does it require calibration/setup commands?
 3. What exact reply markers/formats are observed?
 4. What raw unit does firmware send?
-5. What canonical unit does FluidicStudio expose?
+5. What canonical unit does Droplet Bench expose?
 6. How is physical presence established?
 7. Can multiple streams run simultaneously on the firmware?
 8. Does the new stream interfere with current liquid-flow streaming?

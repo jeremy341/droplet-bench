@@ -3,7 +3,7 @@
 This document separates three ideas that are easy to confuse:
 
 1. what a manufacturer says the hardware can do;
-2. what FluidicStudio currently allows in software;
+2. what Droplet Bench currently allows in software;
 3. what has actually been validated on the lab setup.
 
 A code path existing does not prove the attached hardware has been bench-tested.
@@ -25,7 +25,7 @@ If CH1 and CH2 are displayed together and F0 changes, both frequency controls mu
 | mp-Lowdriver | 0–150 Vpp | 8–800 Hz | not exposed |
 | mp-Driver | 85–250 Vpp | 25–226 Hz | not exposed |
 
-The Lowdriver electronics have a wider frequency capability than the normal application policy. FluidicStudio intentionally limits the ordinary control range rather than exposing every hardware extreme.
+The Lowdriver electronics have a wider frequency capability than the normal application policy. Droplet Bench intentionally limits the ordinary control range rather than exposing every hardware extreme.
 
 ### Quantization
 
@@ -65,7 +65,7 @@ Before expanding public support:
 
 ## 5. Sensor limitations
 
-FluidicStudio performs one protocol-boundary conversion for liquid flow from firmware mL/min to UI/logging µL/min.
+Droplet Bench performs one protocol-boundary conversion for liquid flow from firmware mL/min to UI/logging µL/min.
 
 The software does not make an out-of-range physical sensor safe. Verify the manufacturer's operating range for the installed sensor and the expected experiment flow before testing.
 
@@ -124,7 +124,7 @@ Valve control is not implemented in this release. The Valves page is a reserved 
 
 ## 9. Operating safety boundary
 
-FluidicStudio is laboratory control software, not a certified safety controller.
+Droplet Bench is laboratory control software, not a certified safety controller.
 
 - Power the Multiboard down before inserting/removing pump-driver hardware.
 - Verify tubing and electrical setup before enabling outputs.

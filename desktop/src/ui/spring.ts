@@ -1,5 +1,5 @@
 /*
- * Damped spring for layout motion. Written for FluidicStudio; no animation library.
+ * Damped spring for layout motion. Written for Droplet Bench; no animation library.
  * Only positions are animated; the caller decides what they drive (transform/size of panels).
  * Reduced motion snaps to the target at once.
  */

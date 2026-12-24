@@ -1,6 +1,6 @@
 # Multiboard Communication and Serial Protocol
 
-This document describes how FluidicStudio communicates with a Bartels
+This document describes how Droplet Bench communicates with a Bartels
 mp-Multiboard2 from UI request to bytes on the wire and back to backend state.
 
 The production sources of truth are:
@@ -137,7 +137,7 @@ the currently selected carrier value, so sibling views must remain synchronized.
 
 The protocol table currently defines:
 
-| Sensor | Start | Stop | Unit in FluidicStudio | Notes |
+| Sensor | Start | Stop | Unit in Droplet Bench | Notes |
 | --- | --- | --- | --- | --- |
 | liquid flow | `DFON` | `DFOFF` | µL/min | software path; liquid-flow bench evidence must be recorded separately |
 | pressure | `DPON` | `DPOFF` | mbar | protocol-defined, hardware validation may be incomplete |
@@ -316,7 +316,7 @@ Multiboard command rejections.
 
 ## 9. Liquid-flow unit boundary
 
-The firmware liquid-flow numeric value is treated as mL/min. FluidicStudio
+The firmware liquid-flow numeric value is treated as mL/min. Droplet Bench
 normalizes it **once** in `parse_reply()`:
 
 ```text
@@ -364,7 +364,7 @@ average(flow_previous, flow_current) × Δt / 60
 
 Because flow is in µL/min, the resulting accumulated volume is µL.
 
-If a receive gap exceeds two seconds, FluidicStudio starts a new integration
+If a receive gap exceeds two seconds, Droplet Bench starts a new integration
 segment rather than pretending the previous flow continued through missing data.
 
 ## 12. Event publication

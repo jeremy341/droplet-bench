@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "FluidicStudio",
+  "productName": "Droplet Bench",
   "version": "0.1.0",
-  "identifier": "com.fluidicstudio.desktop",
+  "identifier": "com.dropletbench.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "FluidicStudio",
+        "title": "Droplet Bench",
         "width": 1400,
         "height": 800,
         "minWidth": 1100,

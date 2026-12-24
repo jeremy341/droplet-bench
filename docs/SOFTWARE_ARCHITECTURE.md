@@ -1,13 +1,13 @@
 # Software Architecture
 
-This document explains how FluidicStudio is assembled at runtime. It is intended
+This document explains how Droplet Bench is assembled at runtime. It is intended
 to answer “where does this state actually live?” before a developer has to trace
 signals through `app.py` and multiple PyQt pages.
 
 ## 1. High-level architecture
 
 ```text
-                         FluidicStudio
+                         Droplet Bench
                               │
                   ┌───────────┴───────────┐
                   │                       │
@@ -87,7 +87,7 @@ ownership manager and control services.
 
 ## 4. Active board vs connected boards
 
-FluidicStudio can retain multiple connected board records, but one `active_port`
+Droplet Bench can retain multiple connected board records, but one `active_port`
 selects which board the normal pages are currently controlling.
 
 `update_pages()` supplies:
@@ -152,7 +152,7 @@ frontend.
 
 ## 7. Threading model
 
-FluidicStudio must keep blocking hardware operations away from the Qt GUI thread.
+Droplet Bench must keep blocking hardware operations away from the Qt GUI thread.
 
 Major asynchronous boundaries include:
 

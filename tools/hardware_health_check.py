@@ -1,4 +1,4 @@
-"""Portable FluidicStudio hardware/environment health check.
+"""Portable Droplet Bench hardware/environment health check.
 
 Default mode is passive: it checks paths, Python dependencies, serial-port
 visibility and DNX64 runtime presence without starting pumps or changing camera
@@ -55,7 +55,7 @@ def check_serial_port(port: str) -> tuple[bool, str]:
 
 
 def main() -> int:
-    parser=argparse.ArgumentParser(description="Passive FluidicStudio hardware/environment health check")
+    parser=argparse.ArgumentParser(description="Passive Droplet Bench hardware/environment health check")
     parser.add_argument("--port", help="Optional Multiboard COM port for a read-only firmware query")
     args=parser.parse_args()
     ensure_runtime_directories()

@@ -1,6 +1,6 @@
 # Future Pump-Driver Detection
 
-FluidicStudio currently uses explicit configuration rather than automatic pump-driver detection. This is intentional.
+Droplet Bench currently uses explicit configuration rather than automatic pump-driver detection. This is intentional.
 
 The production serial boundary is documented separately in [Multiboard Communication](BOARD_COMMUNICATION.md).
 

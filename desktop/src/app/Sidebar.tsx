@@ -28,7 +28,7 @@ export function Sidebar({ route, collapsed, onToggle, searchRef }: {
     >
       <div className={cx("flex h-8 items-center gap-2.5", collapsed ? "justify-center" : "px-2")}>
         <img src="/logo.svg" alt="" className="size-7 shrink-0" />
-        {!collapsed && <span className="truncate text-section font-semibold tracking-[-0.01em]">FluidicStudio</span>}
+        {!collapsed && <span className="truncate text-section font-semibold tracking-[-0.01em]">Droplet Bench</span>}
       </div>
 
       {!collapsed && (

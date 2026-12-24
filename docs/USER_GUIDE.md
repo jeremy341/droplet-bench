@@ -1,10 +1,10 @@
-# FluidicStudio User Guide
+# Droplet Bench User Guide
 
-This guide explains how to install, connect, operate, and safely shut down FluidicStudio. Detailed control descriptions are split into one document per page so this guide stays readable. For setup-first navigation, use [user documentation](user/INDEX.md).
+This guide explains how to install, connect, operate, and safely shut down Droplet Bench. Detailed control descriptions are split into one document per page so this guide stays readable. For setup-first navigation, use [user documentation](user/INDEX.md).
 
-## 1. What FluidicStudio is
+## 1. What Droplet Bench is
 
-FluidicStudio is a Windows application (React + Tauri window, Python backend) for a microfluidic setup containing:
+Droplet Bench is a Windows application (React + Tauri window, Python backend) for a microfluidic setup containing:
 
 - Bartels mp-Multiboard2 pump control;
 - live sensor acquisition and CSV logging;
@@ -72,7 +72,7 @@ CH6      mp-Driver
 
 CH5 can be configured for the supported alternative `highdriver` model when that is what is physically installed.
 
-Changing the JSON does not change hardware. Power the Multiboard down before inserting/removing drivers, update configuration to match the real hardware, and restart FluidicStudio.
+Changing the JSON does not change hardware. Power the Multiboard down before inserting/removing drivers, update configuration to match the real hardware, and restart Droplet Bench.
 
 Read [Hardware and Board Architecture](HARDWARE_ARCHITECTURE.md) and [Hardware Limitations](HARDWARE_LIMITATIONS.md) before changing physical driver configuration.
 
@@ -107,7 +107,7 @@ A manual pump and a generated Wave cannot control the **same channel** at the sa
 ## 7. Recommended experiment workflow
 
 1. Verify tubing, electrical connections, driver modules, and sensor/camera placement.
-2. Start FluidicStudio.
+2. Start Droplet Bench.
 3. Connect the correct Multiboard COM port.
 4. Confirm the configured driver model/ranges match the physical board.
 5. Check sensor direction/units before relying on logged values.
@@ -201,7 +201,7 @@ The selected physical channel is manually owned. Turn that same channel OFF befo
 
 ### Sensor values look 1000× too large/small
 
-Check mL/min versus µL/min. FluidicStudio already converts normal liquid-flow readings to µL/min once at the protocol boundary.
+Check mL/min versus µL/min. Droplet Bench already converts normal liquid-flow readings to µL/min once at the protocol boundary.
 
 ### Camera preview works but brightness/exposure/LED does not
 
@@ -221,7 +221,7 @@ Treat the physical output as **unknown** until verified. A missing acknowledgeme
 
 ## 13. Safety
 
-FluidicStudio is laboratory control software, not a certified safety controller.
+Droplet Bench is laboratory control software, not a certified safety controller.
 
 - Power down before inserting/removing pump drivers.
 - Never assume a configuration file proves what is physically installed.

@@ -1,6 +1,6 @@
 # Safety and current limits
 
-FluidicStudio is a control surface, not a guarantee that a connected device is
+Droplet Bench is a control surface, not a guarantee that a connected device is
 in a safe state. The physical system remains authoritative.
 
 ## Treat output state as unknown when
